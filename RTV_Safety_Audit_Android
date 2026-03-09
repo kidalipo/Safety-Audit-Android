@@ -1,3 +1,4 @@
+
 plugins {
   id 'com.android.application'
   id 'org.jetbrains.kotlin.android'
@@ -6,3 +7,45 @@ plugins {
 android {
   namespace 'org.rtv.safetyaudit'    // change here if you want a different appId
   compileSdk 34
+
+  defaultConfig {
+    applicationId 'org.rtv.safetyaudit'  // change here too if you change appId
+    minSdk 21
+    targetSdk 34
+    versionCode 1
+    versionName '1.0'
+    vectorDrawables { useSupportLibrary true }
+  }
+
+  signingConfigs {
+    release {
+      // These will be injected by the workflow at build time
+      storeFile file(System.getenv("SIGNING_STORE_FILE"))
+      storePassword System.getenv("SIGNING_STORE_PASSWORD")
+      keyAlias System.getenv("SIGNING_KEY_ALIAS")
+      keyPassword System.getenv("SIGNING_KEY_PASSWORD")
+    }
+  }
+
+  buildTypes {
+    release {
+      minifyEnabled false
+      signingConfig signingConfigs.release
+      // (Optional): enable shrinker/proguard later for smaller binaries
+    }
+    debug { minifyEnabled false }
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+  kotlinOptions { jvmTarget = '17' }
+}
+
+dependencies {
+  implementation 'androidx.core:core-ktx:1.12.0'
+  implementation 'androidx.appcompat:appcompat:1.6.1'
+  implementation 'com.google.android.material:material:1.11.0'
+  implementation 'androidx.webkit:webkit:1.9.0'
+}
